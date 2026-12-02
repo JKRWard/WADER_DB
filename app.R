@@ -16,7 +16,7 @@ library(DT)
 conflicts_prefer(dplyr::select)
 conflicts_prefer(dplyr::filter)
 vector_regions <- c("Whole area", "IHU areas", "Wader groups", "Wader areas", "Wader region")
-
+tmap_mode("view")
 ui <- fluidPage(
   theme = bs_theme(bootswatch = "solar", navbar_bg = "#2AA198"),
   navset_pill( 
@@ -56,7 +56,7 @@ ui <- fluidPage(
                          navset_tab(
                            
                            nav_panel("Pre WADER Data",
-                                     p("BE PATIENT - POINTS ARE LOADING"),
+                                     p("BE PATIENT - Large datasets may take a moment to load"),
                                      display_mapUI("wqpoints",
                                                    heading = "Water sampling points",
                                                    description = "Sample data collected to monitor water quality",
@@ -71,7 +71,7 @@ ui <- fluidPage(
                                     h2( "Harehope River Restoration"),
                                      p("Pre and post restoration drone data exists including imagery, and LIDAR data. 
                                                       The associated data are extremely large and are therefore not included here. 
-                                                      For more information regarding the UAV data please get in touch with XYZ."),
+                                                      For more information regarding the UAV data please get in touch with the project team."),
                                      display_mapUI( "HH",
                                                    heading="",
                                                     map_info = harehope_df),
@@ -97,7 +97,10 @@ ui <- fluidPage(
                           display_mapUI("OMDAT",
                                         heading = "Opportunistic Macroalgae data",
                                         description = "Data for Opportunistic Macroalgae",
-                                        map_info = om_df)),
+                                        map_info = om_df),
+                          h2("Reports and associated information"),
+                          p(" The below table lists associated reports and datasets that are associated with this project"),
+                          DT::dataTableOutput("om_rep") ),
                 
                 tabPanel("C3: Wildlife Disturbance",
                          display_mapUI("WDDAT",
@@ -124,8 +127,8 @@ ui <- fluidPage(
     nav_panel(title= div(img(src = "LW_logo_green.png", width = "auto", height = "50"),"Protected Area View"), 
               p("Explore WADER data based on the Protected area that you are interested in."),
               p(" The data shown here were largely collected prior to the WADER project as part of standard monitoring programmes or as part of protected area condition monitoring. 
-                The data displayed here under the datasets tab are those that were mad available for the WADER project. Much of the information provided to inform the WADER project baseline were reports that informend condition monitoring, these can be seen under the Reports tab.
-                Where the underlying data that these reports were based on were not provided they are not detailed here."),
+                The data displayed here under the datasets tab are those that were made available for the WADER project. Much of the information provided to inform the WADER project baseline were reports that informend condition monitoring, these can be seen under the Reports tab.
+                Where the underlying data that these reports were based on were not provided and thus they are not detailed here."),
               navlistPanel(
                 id = "tabset2",
                 tabPanel("River Tweed SAC ",
@@ -247,7 +250,7 @@ server <- function(input, output) {
   output$nnd_rep <- DT::renderDataTable(nnd_rep_tab,escape = FALSE)
   output$hh_rep <- DT::renderDataTable(hh_rep_tab,escape=FALSE)
   output$wet_rep <- DT::renderDataTable(wet_rep_tab, escape = FALSE)
-  
+  output$om_rep <- DT::renderDataTable(om_rep_tab, escape = FALSE)
   
 }
 

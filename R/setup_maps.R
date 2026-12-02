@@ -327,7 +327,7 @@ omhibb_pts <- readRDS("data/omhibb.rds")
 
 
 om_df <- as.data.frame(datinf %>% filter(wp == "OM"))
-
+om_rep_tab <- reports |> filter(WP=="OM") |> dplyr::select(-PA,-WP,-pr)
 
 #### C1 WADER actions 
 
